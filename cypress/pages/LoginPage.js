@@ -16,29 +16,22 @@ class LoginPage {
   }
 
   preencherEmail(email) {
-    this.campoEmail()
-      .should('be.visible')
-      .clear()
-      .type(email);
+    this.campoEmail().clear().type(email);
   }
 
-  preencherSenha(senha) {
-    this.campoSenha()
-      .should('be.visible')
-      .clear()
-      .type(senha, { log: false });
+  preencherSenha(password) {
+    this.campoSenha().clear().type(password, {
+      log: false,
+    });
   }
 
   clicarEmEntrar() {
-    this.botaoEntrar()
-      .should('be.visible')
-      .and('be.enabled')
-      .click();
+    this.botaoEntrar().click();
   }
 
-  realizarLogin(email, senha) {
+  realizarLogin(email, password) {
     this.preencherEmail(email);
-    this.preencherSenha(senha);
+    this.preencherSenha(password);
     this.clicarEmEntrar();
   }
 }
