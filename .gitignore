@@ -1,0 +1,17 @@
+# Dependências
+node_modules/
+
+# Credenciais locais
+cypress.env.json
+
+# Evidências
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Relatórios
+reports/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db

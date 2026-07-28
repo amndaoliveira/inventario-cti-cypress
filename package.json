@@ -1,0 +1,19 @@
+{
+  "name": "inventario-cti-cypress",
+  "version": "1.0.0",
+  "description": "Suíte de testes automatizados em Cypress para o sistema Inventário CTI.",
+  "main": "index.js",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:headed": "cypress run --headed",
+    "cy:chrome": "cypress run --browser chrome"
+  },
+  "keywords": [],
+  "author": "Amanda Oliveira",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "^15.19.0"
+  }
+}
