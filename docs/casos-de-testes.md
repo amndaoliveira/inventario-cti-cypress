@@ -15,9 +15,8 @@
 
 | ID | Cenário | Tipo | Prioridade | Arquivo | Status |
 |----|----------|------|------------|----------|--------|
-| CT-LOGIN-001 | Login com credenciais válidas | Positivo | Alta | `login/login.cy.js` | ⏳ Planejado |
-| CT-LOGIN-002 | Login com credenciais inválidas | Negativo | Alta | `login/login.cy.js` | ⏳ Planejado |
-| CT-LOGIN-003 | Login com e-mail inválido | Negativo | Média | `login/login.cy.js` | ⏳ Planejado |
+| CT-LOGIN-001 | Login com credenciais válidas | Positivo | Alta | `login/login.cy.js` | ✅ Implementado|
+| CT-LOGIN-002 | Login com credenciais inválidas | Negativo | Alta | `login/login.cy.js` | ✅ Implementado |
 
 ---
 
