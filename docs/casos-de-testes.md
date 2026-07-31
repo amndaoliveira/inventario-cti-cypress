@@ -75,11 +75,22 @@
 
 ## HU03 – Geração de Termos
 
-| ID | Cenário | Tipo | Prioridade | Arquivo | Status |
-|----|----------|------|------------|----------|--------|
-| CT-HU03-001 | Gerar Termo de Responsabilidade | Positivo | Alta | `atribuicoes/gerar-termos.cy.js` | ⏳ Planejado |
-| CT-HU03-002 | Gerar Termo de Empréstimo | Positivo | Alta | `atribuicoes/gerar-termos.cy.js` | ⏳ Planejado |
-| CT-HU03-003 | Fechar modal sem gerar termo | Alternativo | Média | `atribuicoes/gerar-termos.cy.js` | ⏳ Planejado |
+| ID | Cenário | Tipo | Prioridade | Status |
+|----|---------|------|------------|--------|
+| CT-HU03-001 | Exibir o botão **Gerar Termos** ao selecionar uma atribuição | Funcional | Alta | ✅ Implementado |
+| CT-HU03-002 | Selecionar uma atribuição para geração de termos | Positivo | Alta | ✅ Implementado |
+| CT-HU03-003 | Abrir o modal de geração de termos | Positivo | Alta | ✅ Implementado |
+| CT-HU03-004 | Exibir os tipos de termo disponíveis e o botão **Gerar** | Funcional | Alta | ✅ Implementado |
+| CT-HU03-005 | Selecionar o tipo **Termo de Responsabilidade** | Positivo | Alta | ✅ Implementado |
+| CT-HU03-006 | Selecionar o tipo **Termo de Empréstimo** | Positivo | Alta | ✅ Implementado |
+| CT-HU03-007 | Permitir selecionar apenas um tipo de termo por vez | Funcional | Alta | ✅ Implementado |
+| CT-HU03-008 | Fechar o modal pelo botão **X** | Alternativo | Média | ✅ Implementado |
+| CT-HU03-009 | Impedir a geração de termos sem selecionar uma atribuição | Negativo | Alta | ✅ Implementado |
+| CT-HU03-010 | Impedir a geração de termos sem selecionar um tipo de termo | Negativo | Alta | ✅ Implementado |
+| CT-HU03-011 | Gerar um Termo de Responsabilidade | Positivo | Alta | ✅ Implementado |
+| CT-HU03-012 | Gerar um Termo de Empréstimo | Positivo | Alta | ✅ Implementado |
+| CT-HU03-013 | Validar a estrutura obrigatória do PDF do Termo de Responsabilidade | Funcional | Alta | ✅ Implementado |
+| CT-HU03-014 | Validar a estrutura obrigatória do PDF do Termo de Empréstimo | Funcional | Alta | ✅ Implementado |
 
 ---
 
