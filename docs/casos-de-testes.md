@@ -113,12 +113,22 @@
 
 ---
 
-## HU05 – Relatório de Atribuições por Área
+## HU05 – Relatório de Atribuições por Área/Subárea
 
-| ID | Cenário | Tipo | Prioridade | Arquivo | Status |
-|----|----------|------|------------|----------|--------|
-| CT-HU05-001 | Consultar atribuições por área | Positivo | Alta | `relatorios/atribuicoes-area.cy.js` | ⏳ Planejado |
-| CT-HU05-002 | Gerar relatório PDF | Positivo | Alta | `relatorios/atribuicoes-area.cy.js` | ⏳ Planejado |
+| ID | Cenário | Tipo | Prioridade | Status |
+|----|---------|------|------------|--------|
+| CT-HU05-001 | Acessar a tela de relatório de atribuições por Área/Subárea | Positivo | Alta | ✅ Implementado |
+| CT-HU05-002 | Exibir os filtros e ações da tela | Funcional | Alta | ✅ Implementado |
+| CT-HU05-003 | Selecionar o tipo de relatório Sintético | Funcional | Alta | ✅ Implementado |
+| CT-HU05-004 | Selecionar o tipo de relatório Analítico | Funcional | Alta | ✅ Implementado |
+| CT-HU05-005 | Permitir apenas um tipo de relatório selecionado por vez | Funcional | Alta | ✅ Implementado |
+| CT-HU05-006 | Selecionar uma Área | Positivo | Alta | ✅ Implementado |
+| CT-HU05-007 | Carregar as Subáreas conforme a Área selecionada | Funcional | Alta | ✅ Implementado |
+| CT-HU05-008 | Limpar a Subárea ao remover a Área selecionada | Funcional | Média | ✅ Implementado |
+| CT-HU05-009 | Pesquisar atribuições informando apenas a Área | Positivo | Alta | ✅ Implementado |
+| CT-HU05-010 | Pesquisar atribuições informando Área e Subárea | Positivo | Alta | ✅ Implementado |
+| CT-HU05-011 | Gerar o relatório Sintético em PDF | Positivo | Alta | ✅ Implementado |
+| CT-HU05-012 | Gerar o relatório Analítico em PDF | Positivo | Alta | ✅ Implementado |
 
 ---
 
