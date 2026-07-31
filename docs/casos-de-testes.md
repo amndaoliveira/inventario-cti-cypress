@@ -94,14 +94,22 @@
 
 ---
 
-## HU04 – Relatório de Movimentação
+## HU04 – Relatório de Movimentação de Ativos
 
-| ID | Cenário | Tipo | Prioridade | Arquivo | Status |
-|----|----------|------|------------|----------|--------|
-| CT-HU04-001 | Filtrar movimentações por área | Positivo | Alta | `relatorios/movimentacao.cy.js` | ⏳ Planejado |
-| CT-HU04-002 | Filtrar movimentações por período | Positivo | Alta | `relatorios/movimentacao.cy.js` | ⏳ Planejado |
-| CT-HU04-003 | Pesquisar período sem resultados | Negativo | Média | `relatorios/movimentacao.cy.js` | ⏳ Planejado |
-| CT-HU04-004 | Gerar relatório PDF | Positivo | Alta | `relatorios/movimentacao.cy.js` | ⏳ Planejado |
+| ID | Cenário | Tipo | Prioridade | Status |
+|----|---------|------|------------|--------|
+| CT-HU04-001 | Acessar a tela de relatório de movimentação de ativos | Positivo | Alta | ✅ Implementado |
+| CT-HU04-002 | Exibir os campos de filtro e ações da tela | Funcional | Alta | ✅ Implementado |
+| CT-HU04-003 | Exibir mensagem ao pesquisar sem informar filtros | Negativo | Alta | ✅ Implementado |
+| CT-HU04-004 | Pesquisar movimentações informando somente a Área | Positivo | Alta | ✅ Implementado |
+| CT-HU04-005 | Pesquisar movimentações informando somente o Período | Positivo | Alta | ✅ Implementado |
+| CT-HU04-006 | Pesquisar movimentações informando Área e Período | Positivo | Alta | ✅ Implementado |
+| CT-HU04-007 | Exibir os resultados da pesquisa | Funcional | Alta | ✅ Implementado |
+| CT-HU04-008 | Exibir o agrupamento das movimentações | Funcional | Média | ✅ Implementado |
+| CT-HU04-009 | Exibir as colunas obrigatórias da tabela de movimentações | Funcional | Alta | ✅ Implementado |
+| CT-HU04-010 | Exibir os registros de movimentação | Funcional | Alta | ✅ Implementado |
+| CT-HU04-011 | Gerar o relatório de movimentações em PDF | Positivo | Alta | ✅ Implementado |
+| CT-HU04-012 | Validar o conteúdo obrigatório do relatório de movimentações em PDF | Funcional | Alta | ✅ Implementado |
 
 ---
 
