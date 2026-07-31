@@ -6,7 +6,7 @@ describe('Cadastro de Atribuições', () => {
     AtribuicaoPage.acessarNovaAtribuicao();
   });
 
-  it('deve acessar a tela de nova atribuição', () => {
+  it('CT-HU01-001 - deve acessar a tela de nova atribuição', () => {
     AtribuicaoPage.tituloPagina()
       .should('be.visible');
 
@@ -16,7 +16,7 @@ describe('Cadastro de Atribuições', () => {
     cy.url()
       .should('include', '/portal_service/bonds');
   });
-  it('deve exibir os campos principais do formulário', () =>{
+  it('CT-HU01-002 – deve exibir os campos principais do formulário', () =>{
     AtribuicaoPage.campoArea()
     .should('be.visible');
 
@@ -53,13 +53,13 @@ describe('Cadastro de Atribuições', () => {
   AtribuicaoPage.botaoAdicionarAtivo()
     .should('be.visible');
   });
-  it('deve permitir selecionar uma área', () => {
+  it('CT-HU01-003 - deve permitir selecionar uma área', () => {
     AtribuicaoPage.selecionarArea('CTI');
   
     AtribuicaoPage.campoArea()
       .should('have.value', '9');
   });
-  it('deve carregar as subáreas relacionadas à área selecionada', () => {
+  it('CT-HU01-004 - deve carregar as subáreas relacionadas à área selecionada', () => {
     AtribuicaoPage.selecionarArea('CTI');
   
     AtribuicaoPage.campoSubarea()
@@ -67,7 +67,7 @@ describe('Cadastro de Atribuições', () => {
       .find('option')
       .should('have.length.greaterThan', 1);
   });
-  it('deve permitir selecionar uma subárea após escolher a área', () => {
+  it('CT-HU01-005 - deve permitir selecionar uma subárea após escolher a área', () => {
     AtribuicaoPage.selecionarArea('CTI');
   
     AtribuicaoPage.campoSubarea()
@@ -80,14 +80,14 @@ describe('Cadastro de Atribuições', () => {
     AtribuicaoPage.campoSubarea()
       .should('not.have.value', '');
   });
-  it('deve exibir o campo de colaborador disponível para seleção', () => {
+  it('CT-HU01-006 - deve exibir o campo de colaborador disponível para seleção', () => {
     AtribuicaoPage.tipoColaborador()
       .check()
       .should('be.checked');
   
     AtribuicaoPage.validarColaboradorSemSelecao();
   });
-  it('deve permitir selecionar um colaborador', () => {
+  it('CT-HU01-007 - deve permitir selecionar um colaborador', () => {
     const nomeColaborador = 'Mariana Oliveira Santos';
   
     AtribuicaoPage.selecionarColaborador(nomeColaborador);
@@ -98,7 +98,7 @@ describe('Cadastro de Atribuições', () => {
       .and('have.attr', 'title', nomeColaborador);
 
   });
-  it('deve exibir Sem usuário no campo colaborador ao selecionar essa opção', () => {
+  it('CT-HU01-008 - deve exibir Sem usuário no campo colaborador ao selecionar essa opção', () => {
     AtribuicaoPage.tipoSemColaborador()
       .check()
       .should('be.checked');
@@ -107,7 +107,7 @@ describe('Cadastro de Atribuições', () => {
       .should('be.visible')
       .and('have.text', 'SEM USUÁRIO');
   });
-  it('deve exibir Subarea no campo colaborador ao selecionar essa opção', () => {
+  it('CT-HU01-009 - deve exibir Subarea no campo colaborador ao selecionar essa opção', () => {
     AtribuicaoPage.tipoSubarea()
       .check()
       .should('be.checked')
@@ -119,7 +119,7 @@ describe('Cadastro de Atribuições', () => {
       .and('have.attr', 'title', 'SUBAREA');
   });
 
-  it('deve permitir alternar entre Presencial e Home Office', () => {
+  it('CT-HU01-010 - deve permitir alternar entre Presencial e Home Office', () => {
     AtribuicaoPage.selecionarModalidadeHomeOffice();
   
     AtribuicaoPage.modalidadeHomeOffice()
@@ -136,7 +136,7 @@ describe('Cadastro de Atribuições', () => {
     AtribuicaoPage.modalidadeHomeOffice()
       .should('not.be.checked');
   });
-  it('deve permitir selecionar um Sistema Operacional', () => {
+  it('CT-HU01-011 - deve permitir selecionar um Sistema Operacional', () => {
     const sistemaOperacional = 'WINDOWS 11 PRO';
   
     AtribuicaoPage.selecionarSistemaOperacional(sistemaOperacional);
@@ -149,7 +149,7 @@ describe('Cadastro de Atribuições', () => {
       .find('option:selected')
       .should('have.text', sistemaOperacional);
   });
-  it('deve habilitar o campo Pacote Office ao marcar o checkbox', () => {
+  it('CT-HU01-012 - deve habilitar o campo Pacote Office ao marcar o checkbox', () => {
     AtribuicaoPage.campoPacoteOffice()
       .should('be.disabled');
   
@@ -165,7 +165,7 @@ describe('Cadastro de Atribuições', () => {
       .should('be.enabled');
   });
   //retornar nesse teste pra investigar qual o problema
-  it('deve evidenciar ausência de opções no campo Pacote Office', () => {
+  it('CT-HU01-013 - deve evidenciar ausência de opções no campo Pacote Office', () => {
     AtribuicaoPage.habilitarPacoteOffice();
   
     AtribuicaoPage.campoPacoteOffice()
@@ -174,7 +174,7 @@ describe('Cadastro de Atribuições', () => {
       .should('have.length', 1)
       .and('have.text', 'Selecione ...');
   });
-  it('deve permitir preencher o campo Observações', () => {
+  it('CT-HU01-014 - deve permitir preencher o campo Observações', () => {
     const observacao = 'Colaborador necessita de acesso aos sistemas internos.';
   
     AtribuicaoPage.preencherObservacoes(observacao);
@@ -183,7 +183,7 @@ describe('Cadastro de Atribuições', () => {
       .should('be.visible')
       .and('have.value', observacao);
   });
-  it('deve exibir os campos para vincular um ativo', () => {
+  it('CT-HU01-015 - deve exibir os campos para vincular um ativo', () => {
     AtribuicaoPage.adicionarCampoAtivo();
   
     AtribuicaoPage.linhaAtivo()
@@ -201,7 +201,7 @@ describe('Cadastro de Atribuições', () => {
     AtribuicaoPage.botaoRemoverAtivo()
       .should('be.visible');
   });
-  it('deve permitir selecionar um ativo pelo tombo', () => {
+  it('CT-HU01-016 - deve permitir selecionar um ativo pelo tombo', () => {
     const tombo = 'QA-PAM-ISO-A';
   
     AtribuicaoPage.adicionarCampoAtivo();
@@ -217,7 +217,7 @@ describe('Cadastro de Atribuições', () => {
       .find('option')
       .should('have.length.greaterThan', 1);
   });
-  it('deve preencher os dados do ativo ao selecionar um tombo', () => {
+  it('CT-HU01-017 - deve preencher os dados do ativo ao selecionar um tombo', () => {
     const tombo = 'QA-PAM-ISO-A';
   
     cy.intercept(
@@ -248,7 +248,7 @@ describe('Cadastro de Atribuições', () => {
       .should('have.length', 1)
       .and('be.visible');
   });
-  it('deve permitir alterar o tipo de vínculo do ativo', () => {
+  it('CT-HU01-018 - deve permitir alterar o tipo de vínculo do ativo', () => {
     const tombo = 'QA-PAM-ISO-A';
   
     cy.intercept(
@@ -276,7 +276,7 @@ describe('Cadastro de Atribuições', () => {
       .find('option:selected')
       .should('have.text', 'VINCULADO');
   });
-  it('deve permitir remover um ativo adicionado', () => {
+  it('CT-HU01-019 - deve permitir remover um ativo adicionado', () => {
     const tombo = 'QA-PAM-ISO-A';
   
     cy.intercept(
@@ -297,7 +297,7 @@ describe('Cadastro de Atribuições', () => {
     AtribuicaoPage.linhaAtivo()
       .should('not.exist');
   });
-  it('deve salvar uma atribuição com sucesso', () => {
+  it('CT-HU01-020 - deve salvar uma atribuição com sucesso', () => {
     cy.intercept('GET', '**/portal_service/listing_assets.json?id=*')
     .as('buscarAtivo');
 
@@ -326,13 +326,13 @@ describe('Cadastro de Atribuições', () => {
   cy.location('pathname')
   .should('eq', '/portal_service/bonds');
   });
-  it('deve cancelar o cadastro de uma atribuição', () => {
+  it('CT-HU01-021 - deve cancelar o cadastro de uma atribuição', () => {
     AtribuicaoPage.cancelarCadastro();
   
     cy.location('pathname')
       .should('eq', '/portal_service/bonds');
   });
-  it('não deve permitir salvar sem preencher os campos obrigatórios', () => {
+  it('CT-HU01-022 - não deve permitir salvar sem preencher os campos obrigatórios', () => {
     AtribuicaoPage.salvarAtribuicao();
   
     AtribuicaoPage.campoArea()
@@ -351,7 +351,7 @@ describe('Cadastro de Atribuições', () => {
       .should('eq', '/portal_service/bonds/new');
   });
   
-  it('deve exibir erro ao tentar cadastrar um ativo já vinculado', () => {
+  it('CT-HU01-023 - deve exibir erro ao tentar cadastrar um ativo já vinculado', () => {
     const tomboJaVinculado = 'QA-PAM-ISO-A';
   
     cy.intercept(
