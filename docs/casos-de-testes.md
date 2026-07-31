@@ -50,16 +50,26 @@
 
 ---
 
----
+## HU02 – Edição de Atribuições
 
-## HU02 – Editar Atribuições
-
-| ID | Cenário | Tipo | Prioridade | Arquivo | Status |
-|----|----------|------|------------|----------|--------|
-| CT-HU02-001 | Editar uma atribuição existente | Positivo | Alta | `atribuicoes/editar-atribuicao.cy.js` | ⏳ Planejado |
-| CT-HU02-002 | Remover ativo com defeito | Positivo | Alta | `atribuicoes/editar-atribuicao.cy.js` | ⏳ Planejado |
-| CT-HU02-003 | Substituir um ativo | Positivo | Alta | `atribuicoes/editar-atribuicao.cy.js` | ⏳ Planejado |
-| CT-HU02-004 | Cancelar edição | Alternativo | Média | `atribuicoes/editar-atribuicao.cy.js` | ⏳ Planejado |
+| ID | Cenário | Tipo | Prioridade | Status |
+|----|---------|------|------------|--------|
+| CT-HU02-001 | Acessar a tela de edição de uma atribuição | Positivo | Alta | ✅ Implementado |
+| CT-HU02-002 | Exibir os dados previamente cadastrados no formulário | Funcional | Alta | ✅ Implementado |
+| CT-HU02-003 | Alterar a área da atribuição | Positivo | Alta | ✅ Implementado |
+| CT-HU02-004 | Atualizar as subáreas ao alterar a área | Funcional | Alta | ✅ Implementado |
+| CT-HU02-005 | Alterar a subárea da atribuição | Positivo | Alta | ✅ Implementado |
+| CT-HU02-006 | Alterar o colaborador vinculado | Positivo | Alta | ✅ Implementado |
+| CT-HU02-007 | Alterar o campo "Atendido por" | Positivo | Média | ✅ Implementado |
+| CT-HU02-008 | Alternar entre as modalidades Presencial e Home Office | Funcional | Média | ✅ Implementado |
+| CT-HU02-009 | Alterar o Sistema Operacional | Positivo | Média | ✅ Implementado |
+| CT-HU02-010 | Alterar a configuração do Pacote Office | Funcional | Média | ✅ Implementado |
+| CT-HU02-011 | Alterar o campo Observações | Positivo | Baixa | ✅ Implementado |
+| CT-HU02-012 | Adicionar um novo ativo à atribuição | Positivo | Alta | ✅ Implementado |
+| CT-HU02-013 | Remover um ativo vinculado | Alternativo | Média | ✅ Implementado |
+| CT-HU02-014 | Salvar as alterações da atribuição com sucesso | Positivo | Alta | ✅ Implementado |
+| CT-HU02-015 | Cancelar a edição da atribuição | Alternativo | Média | ✅ Implementado |
+| CT-HU02-016 | Impedir o salvamento sem o preenchimento do campo obrigatório "Atendido por" | Negativo | Alta | ✅ Implementado |
 
 ---
 
