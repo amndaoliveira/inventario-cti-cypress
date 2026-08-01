@@ -195,31 +195,28 @@ describe('Edição de Atribuições', () => {
       });
   });
   it('CT-HU02-009 - deve permitir alterar o sistema operacional', () => {
+    const sistemaOperacional = 'WINDOWS 10 PRO';
     AtribuicaoPage.acessarEdicaoPrimeiraAtribuicao();
-  
-    AtribuicaoPage.campoSistemaOperacional().then(($select) => {
-      const valorAtual = $select.val();
-  
-      const opcoes = [...$select.find('option')]
-        .filter(option => option.value !== '');
-  
-      const novaOpcao = opcoes.find(
-        option => option.value !== valorAtual
-      );
-  
-      expect(novaOpcao).to.exist;
-  
-      AtribuicaoPage.selecionarSistemaOperacional(novaOpcao.value);
-  
-      AtribuicaoPage.campoSistemaOperacional()
-        .should('have.value', novaOpcao.value);
-  
-      AtribuicaoPage.campoSistemaOperacional()
-        .find('option:selected')
-        .invoke('text')
-        .then((texto) => {
-          expect(texto.trim()).to.equal(novaOpcao.text.trim());
-        });
+    cy.url().should('include', '/edit');
+    
+    AtribuicaoPage
+    .tipoColaborador()
+    .check()
+    .should('be.checked');
+
+  AtribuicaoPage
+    .campoSistemaOperacional()
+    .should('exist')
+    .and('be.visible');
+
+  AtribuicaoPage.selecionarSistemaOperacional(sistemaOperacional);
+
+  AtribuicaoPage
+    .campoSistemaOperacional()
+    .find('option:selected')
+    .invoke('text')
+    .then((textoSelecionado) => {
+      expect(textoSelecionado.trim()).to.eq(sistemaOperacional);
     });
   });
   it('CT-HU02-010 - deve permitir alterar o Pacote Office', () => {
@@ -363,23 +360,28 @@ describe('Edição de Atribuições', () => {
     const observacaoTemporaria = `Teste cancelamento - ${Date.now()}`;
   
     AtribuicaoPage.acessarEdicaoPrimeiraAtribuicao();
-  
-    AtribuicaoPage.campoObservacoes()
+
+    cy.location('pathname').then((caminhoEdicao)=>{
+      
+      AtribuicaoPage.campoObservacoes()
       .invoke('val')
-      .then((observacaoOriginal) => {
-  
+      .then((observacaoOriginal) => {    
         AtribuicaoPage.preencherObservacoes(observacaoTemporaria);
-  
-        AtribuicaoPage.cancelarCadastro();
-  
-        cy.location('pathname')
-          .should('eq', '/portal_service/bonds');
-  
-        AtribuicaoPage.acessarEdicaoPrimeiraAtribuicao();
-  
         AtribuicaoPage.campoObservacoes()
-          .should('have.value', observacaoOriginal);
+          .should('have.value', observacaoTemporaria);
+
+        AtribuicaoPage.cancelarCadastro();
+        
+        cy.location('pathname')
+        .should('eq', '/portal_service/bonds');
+        
+        cy.visit(caminhoEdicao)
+
+        AtribuicaoPage.campoObservacoes()
+        .should('have.value', observacaoOriginal)
+        .and('have.value', observacaoOriginal);
       });
+    })
   });
   it('CT-HU02-016 - deve impedir o salvamento sem preencher o campo Atendido por', () => {
     AtribuicaoPage.acessarEdicaoPrimeiraAtribuicao();

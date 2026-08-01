@@ -220,8 +220,14 @@ class AtribuicaoPage {
   selecionarSistemaOperacional(sistemaOperacional) {
     this.campoSistemaOperacional()
       .should('be.visible')
-      .select(sistemaOperacional)
-      .should('have.value', sistemaOperacional);
+      .select(sistemaOperacional);
+
+      this.campoSistemaOperacional()
+      .find('option:selected')
+      .invoke('text')
+      .then((textoSelecionado) => {
+        expect(textoSelecionado.trim()).to.eq(sistemaOperacional);
+      });
   }
 
   checkboxPacoteOffice() {
@@ -340,40 +346,43 @@ class AtribuicaoPage {
   }
   
   selecionarTomboAleatorio() {
-  this.campoTombo()
-    .should('exist')
-    .find('option')
-    .then(($options) => {
-
-      const opcoesValidas = [...$options].filter((option) => {
-        const valor = option.value.trim();
-        const texto = option.text.trim().toLowerCase();
-
-        return (
-          valor !== '' &&
-          texto !== 'selecione' &&
-          texto !== 'selecione...'
-        );
+    return this.campoTombo()
+      .should('exist')
+      .find('option')
+      .then(($options) => {
+        const opcoesValidas = [...$options].filter((option) => {
+          const valor = option.value.trim();
+          const texto = option.text.trim().toLowerCase();
+  
+          return (
+            valor !== '' &&
+            texto !== 'selecione' &&
+            texto !== 'selecione...'
+          );
+        });
+  
+        expect(opcoesValidas, 'Tombos disponíveis')
+          .to.have.length.greaterThan(0);
+  
+        const tomboSelecionado =
+          opcoesValidas[
+            Math.floor(Math.random() * opcoesValidas.length)
+          ];
+  
+        const dadosTombo = {
+          valor: tomboSelecionado.value,
+          texto: tomboSelecionado.text.trim(),
+        };
+  
+        cy.log(`Tombo selecionado: ${dadosTombo.texto}`);
+  
+        return this.campoTombo()
+          .select(dadosTombo.valor, { force: true })
+          .should('have.value', dadosTombo.valor)
+          .then(() => dadosTombo);
       });
-
-      expect(opcoesValidas, 'Tombos disponíveis')
-        .to.have.length.greaterThan(0);
-
-      const tomboSelecionado =
-        opcoesValidas[Math.floor(Math.random() * opcoesValidas.length)];
-
-      cy.log(`Tombo selecionado: ${tomboSelecionado.text}`);
-
-      this.campoTombo()
-        .select(tomboSelecionado.value, { force: true })
-        .should('have.value', tomboSelecionado.value);
-      return {
-        valor: tomboSelecionado.value,
-        texto: tomboSelecionado.text.trim()
-      };
-    });
-    
   }
+  
   ultimaLinhaAtivo() {
     return this.linhaAtivo().last();
   }

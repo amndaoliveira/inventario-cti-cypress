@@ -140,14 +140,13 @@ describe('Cadastro de Atribuições', () => {
     const sistemaOperacional = 'WINDOWS 11 PRO';
   
     AtribuicaoPage.selecionarSistemaOperacional(sistemaOperacional);
-  
     AtribuicaoPage.campoSistemaOperacional()
       .should('be.visible')
       .and('have.value', '2');
   
     AtribuicaoPage.campoSistemaOperacional()
       .find('option:selected')
-      .should('have.text', sistemaOperacional);
+      .should('contain.text', sistemaOperacional);
   });
   it('CT-HU01-012 - deve habilitar o campo Pacote Office ao marcar o checkbox', () => {
     AtribuicaoPage.campoPacoteOffice()
@@ -164,7 +163,6 @@ describe('Cadastro de Atribuições', () => {
     AtribuicaoPage.campoPacoteOffice()
       .should('be.enabled');
   });
-  //retornar nesse teste pra investigar qual o problema
   it('CT-HU01-013 - deve evidenciar ausência de opções no campo Pacote Office', () => {
     AtribuicaoPage.habilitarPacoteOffice();
   
@@ -311,11 +309,17 @@ describe('Cadastro de Atribuições', () => {
   AtribuicaoPage.selecionarModalidadePresencial();
   AtribuicaoPage.selecionarSistemaOperacional('WINDOWS 11 PRO');
   AtribuicaoPage.preencherObservacoes('Teste automatizado');
-
   AtribuicaoPage.adicionarCampoAtivo();
-  AtribuicaoPage.selecionarTomboAleatorio();
 
-  cy.wait('@buscarAtivo');
+  AtribuicaoPage.selecionarTomboAleatorio()
+  .then((tomboSelecionado)=>{
+    expect(tomboSelecionado.valor).to.not.be.empty;
+    expect(tomboSelecionado.texto).to.not.be.empty;
+  });
+
+  cy.wait('@buscarAtivo')
+  .its('response.statusCode')
+  .should('be.oneOf', [200, 304]);;
 
   AtribuicaoPage.salvarAtribuicao();
 
